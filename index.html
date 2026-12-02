@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stimmwerk – Text zu Sprache, komplett offline</title>
+<meta name="description" content="Stimmwerk verwandelt Text in natürliche Sprache und Sprache in Text – auf deinem eigenen PC. 16 Sprachen, 8 Stimmen, Dialoge, Diktat, 12 Designs. Kostenlos, ohne Konto, ohne Cloud, ohne Limit.">
+<meta name="theme-color" content="#131312">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="canonical" href="https://schisi86.github.io/stimmwerk/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Stimmwerk – Text zu Sprache, komplett offline">
+<meta property="og:description" content="Natürliche Stimmen auf deinem eigenen PC. 16 Sprachen, 8 Stimmen, Diktat, Dialoge. Kostenlos, ohne Cloud.">
+<meta property="og:image" content="https://schisi86.github.io/stimmwerk/assets/og.png">
+<meta property="og:url" content="https://schisi86.github.io/stimmwerk/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/fonts/jost.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Stimmwerk","operatingSystem":"Windows 10, Windows 11","applicationCategory":"MultimediaApplication",
+ "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Christian Schiessl","url":"https://cjs86.netlify.app"},
+ "downloadUrl":"https://github.com/Schisi86/stimmwerk/releases/latest","softwareVersion":"1.2.0"}
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 32 32"><rect x="1" y="1" width="30" height="30" rx="7.5" fill="currentColor"/><path d="M20.6 10.2c-1.4-1.3-3.1-1.9-4.8-1.9-2.6 0-4.4 1.4-4.4 3.4 0 4.8 9.6 2.8 9.6 8.1 0 2.3-2 3.9-4.9 3.9-2 0-3.9-.8-5.3-2.2" fill="none" stroke="var(--mark-ink, #131312)" stroke-width="2.3" stroke-linecap="round"/><circle cx="24.4" cy="23.6" r="1.7" fill="#ff5c1f"/></symbol>
+  <symbol id="i-play" viewBox="0 0 16 16"><path d="M5 3.2v9.6c0 .4.4.6.7.4l7.2-4.8a.5.5 0 0 0 0-.8L5.7 2.8c-.3-.2-.7 0-.7.4z" fill="currentColor"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 16 16"><rect x="4" y="3" width="2.6" height="10" rx=".6" fill="currentColor"/><rect x="9.4" y="3" width="2.6" height="10" rx=".6" fill="currentColor"/></symbol>
+  <symbol id="i-down" viewBox="0 0 16 16"><path d="M8 2.5v8M4.75 7.5 8 10.75l3.25-3.25M2.75 13.5h10.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-gh" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 16 16"><path d="m3.5 8.25 3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 16 16"><path d="M8 13.5S2 10 2 5.9A3 3 0 0 1 8 4.6a3 3 0 0 1 6 1.3C14 10 8 13.5 8 13.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="i-win" viewBox="0 0 16 16"><path fill="currentColor" d="M1 2.3 6.6 1.5v5.4H1zM7.3 1.4 15 .3v6.6H7.3zM1 7.6h5.6V13L1 12.2zM7.3 7.6H15v6.6L7.3 13.1z"/></symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="Stimmwerk"><svg class="mk"><use href="#mark"/></svg><span>Stimmwerk</span></a>
+  <nav class="links">
+    <a href="#hoeren" data-i="nav_listen">Hören</a>
+    <a href="#funktionen" data-i="nav_features">Funktionen</a>
+    <a href="#designs" data-i="nav_designs">Designs</a>
+    <a href="#turbo" data-i="nav_turbo">Turbo</a>
+    <a href="#faq" data-i="nav_faq">FAQ</a>
+  </nav>
+  <div class="nav-r">
+    <button class="lang" id="lang" aria-label="Sprache / Language"><span data-l="de">DE</span><span data-l="en">EN</span></button>
+    <a class="btn small primary dl-link" href="#download"><svg><use href="#i-down"/></svg><span data-i="nav_download">Download</span></a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="kicker"><span class="dot"></span><span data-i="hero_kicker">Neu: Version 1.2 mit 12 Designs</span></p>
+      <h1><span data-i="hero_h1a">Text wird Stimme.</span><br><em data-i="hero_h1b">Auf deinem PC.</em></h1>
+      <p class="lead" data-i="hero_lead">Stimmwerk liest jeden Text mit natürlichen Stimmen vor und schreibt mit, wenn du sprichst – komplett offline, ohne Konto und ohne Grenze. Kostenlos.</p>
+      <div class="cta">
+        <a class="btn primary big dl-link" href="#download"><svg><use href="#i-win"/></svg><span><b data-i="cta_download">Kostenlos laden</b><small class="ver-line">Windows · v1.2.0</small></span></a>
+        <button class="btn ghost big" id="hero-play"><svg class="ip"><use href="#i-play"/></svg><span data-i="cta_listen">Hörprobe abspielen</span></button>
+      </div>
+      <ul class="facts">
+        <li><b>16</b><span data-i="f_langs">Sprachen</span></li>
+        <li><b>8</b><span data-i="f_voices">Stimmen</span></li>
+        <li><b>27×</b><span data-i="f_speed">Echtzeit mit Turbo</span></li>
+        <li><b>0</b><span data-i="f_cloud">Bytes in die Cloud</span></li>
+      </ul>
+    </div>
+    <div class="hero-visual">
+      <div class="window" id="hero-window">
+        <div class="win-bar"><i></i><i></i><i></i><span>Stimmwerk</span></div>
+        <img src="assets/shots/dark.webp" width="1344" height="841" alt="Stimmwerk Studio – Texteditor mit Stimmenauswahl">
+      </div>
+      <canvas id="hero-wave" aria-hidden="true"></canvas>
+    </div>
+  </section>
+
+  <!-- LISTEN -->
+  <section class="sec" id="hoeren">
+    <div class="sec-h">
+      <p class="eyebrow" data-i="listen_eyebrow">Hör selbst</p>
+      <h2 data-i="listen_h">Klingt nicht nach Maschine.</h2>
+      <p data-i="listen_p">Jede dieser Aufnahmen wurde mit Stimmwerk erzeugt – unbearbeitet, auf einem normalen Windows-PC, in wenigen Sekunden.</p>
+    </div>
+    <div class="clips" id="clips"></div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="sec" id="funktionen">
+    <div class="sec-h">
+      <p class="eyebrow" data-i="feat_eyebrow">Funktionen</p>
+      <h2 data-i="feat_h">Ein Studio. Keine Kompromisse.</h2>
+    </div>
+    <div class="bento">
+      <article class="tile wide">
+        <div class="t-copy"><h3 data-i="t1_h">Ohne Längenlimit</h3><p data-i="t1_p">Ein Satz oder ein ganzes Buch: Stimmwerk liest alles in einem Rutsch und speichert als WAV, MP3, FLAC oder OGG. 12 Sprechstile, Tempo, Lautstärke und 22 Effekte wie Lachen, Seufzen oder Räuspern.</p></div>
+        <div class="t-img"><img loading="lazy" src="assets/shots/light-sm.webp" width="672" height="420" alt=""></div>
+      </article>
+      <article class="tile">
+        <h3 data-i="t2_h">Dialoge mit mehreren Stimmen</h3><p data-i="t2_p">Schreib einfach den Namen vor die Zeile – Stimmwerk verteilt die Rollen.</p>
+        <pre class="code"><span class="n">Nina (fröhlich):</span> Hast du schon gehört?
+<span class="n">Omar (ernst):</span> Wirklich?
+<span class="n">Nina:</span> Genau so! &lt;laugh&gt;</pre>
+      </article>
+      <article class="tile">
+        <h3 data-i="t3_h">Diktat mit Whisper</h3><p data-i="t3_p">Sprich ins Mikrofon oder öffne eine Audiodatei. Stimmwerk schreibt mit und liest auf Wunsch sofort mit einer anderen Stimme vor.</p>
+        <div class="mic"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      </article>
+      <article class="tile">
+        <h3 data-i="t4_h">Stapelverarbeitung</h3><p data-i="t4_p">Dutzende Textdateien auf einmal vertonen – jede wird zur eigenen Aufnahme.</p>
+        <ol class="files"><li><span>kapitel-01.txt</span><b>✓</b></li><li><span>kapitel-02.txt</span><b>✓</b></li><li class="run"><span>kapitel-03.txt</span><i></i></li><li><span>kapitel-04.txt</span><em>…</em></li></ol>
+      </article>
+      <article class="tile">
+        <h3 data-i="t5_h">20 Sprachen für die Oberfläche</h3><p data-i="t5_p">Von Deutsch bis Japanisch, per Flagge umschaltbar.</p>
+        <div class="flags" id="flags"></div>
+      </article>
+      <article class="tile band">
+        <div class="lock" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="9" y="21" width="30" height="21" rx="4"/><path d="M16 21v-6a8 8 0 0 1 16 0v6"/><circle cx="24" cy="31" r="2.5"/></svg></div>
+        <h3 data-i="t6_h">Privat bis zum letzten Byte</h3><p data-i="t6_p">Kein Konto, keine Cloud, keine Telemetrie. Deine Texte verlassen nie deinen Rechner.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- DESIGNS -->
+  <section class="sec designs" id="designs">
+    <div class="sec-h">
+      <p class="eyebrow" data-i="des_eyebrow">12 Designs</p>
+      <h2 data-i="des_h">Deine Stimme, dein Stil.</h2>
+      <p data-i="des_p">Von nüchtern bis verspielt: Jedes Design hat eigene Schriften, einen lebendigen Hintergrund und kleine Überraschungen, wenn deine Aufnahme fertig ist.</p>
+    </div>
+    <div class="stage">
+      <div class="window big" id="des-window">
+        <div class="win-bar"><i></i><i></i><i></i><span id="des-title">Stimmwerk</span></div>
+        <div class="des-imgs" id="des-imgs"></div>
+      </div>
+      <div class="des-side">
+        <h3 id="des-name"></h3>
+        <p id="des-desc"></p>
+        <div class="des-thumbs" id="des-thumbs" role="tablist"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TURBO -->
+  <section class="sec turbo" id="turbo">
+    <div class="sec-h">
+      <p class="eyebrow" data-i="tu_eyebrow">NVIDIA Turbo</p>
+      <h2 data-i="tu_h">17 Minuten Hörbuch in 37 Sekunden.</h2>
+      <p data-i="tu_p">Mit einer NVIDIA-Grafikkarte rechnet Stimmwerk viele Sätze gleichzeitig. Ohne Grafikkarte läuft alles auf dem Prozessor – langsamer, aber genauso gut.</p>
+    </div>
+    <div class="bars" id="bars">
+      <div class="bar"><span class="bl" data-i="tu_cpu">Prozessor (16 Kerne)</span><span class="bt"><i style="--w:4.4%"></i></span><b>1,2×</b></div>
+      <div class="bar hot"><span class="bl" data-i="tu_gpu">Turbo (RTX 3080)</span><span class="bt"><i style="--w:100%"></i></span><b>27×</b></div>
+      <p class="fine" data-i="tu_fine">Gemessen mit einem deutschen Text von 13.909 Zeichen. „27×“ heißt: 27 Sekunden Audio pro Sekunde Rechenzeit.</p>
+    </div>
+  </section>
+
+  <!-- DOWNLOAD -->
+  <section class="sec download" id="download">
+    <div class="dl-card">
+      <div class="dl-left">
+        <svg class="mk big"><use href="#mark"/></svg>
+        <h2 data-i="dl_h">Stimmwerk laden</h2>
+        <p data-i="dl_p">Ein kleiner Installer, der den Rest selbst holt: Stimmen, Spracherkennung und – falls du eine NVIDIA-Karte hast – Turbo. Alles wird beim Download geprüft.</p>
+        <a class="btn primary big" id="dl-btn" href="https://github.com/Schisi86/stimmwerk/releases/latest/download/Stimmwerk-Setup.exe"><svg><use href="#i-down"/></svg><span><b data-i="dl_btn">Stimmwerk-Setup.exe</b><small id="dl-meta">v1.2.0 · Windows 10/11 · 64-bit</small></span></a>
+        <p class="alt"><a href="https://github.com/Schisi86/stimmwerk/releases/latest" target="_blank" rel="noopener"><svg><use href="#i-gh"/></svg><span data-i="dl_gh">Alle Versionen auf GitHub</span></a></p>
+      </div>
+      <div class="dl-right">
+        <h4 data-i="req_h">Was du brauchst</h4>
+        <ul class="req">
+          <li><svg><use href="#i-check"/></svg><span data-i="req1">Windows 11 oder 10, 64-bit</span></li>
+          <li><svg><use href="#i-check"/></svg><span data-i="req2">8 GB Arbeitsspeicher</span></li>
+          <li><svg><use href="#i-check"/></svg><span data-i="req3">3 GB frei (mit Turbo 7 GB)</span></li>
+          <li><svg><use href="#i-check"/></svg><span data-i="req4">Internet nur für die Installation</span></li>
+          <li><svg><use href="#i-check"/></svg><span data-i="req5">Optional: NVIDIA-Grafikkarte für Turbo</span></li>
+        </ul>
+        <div class="smart">
+          <b data-i="ss_h">Hinweis beim ersten Start</b>
+          <p data-i="ss_p">Stimmwerk ist (noch) nicht kostenpflichtig signiert. Windows zeigt deshalb eventuell „Der Computer wurde durch Windows geschützt“. Klicke auf „Weitere Informationen“ und dann auf „Trotzdem ausführen“.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec" id="faq">
+    <div class="sec-h"><p class="eyebrow">FAQ</p><h2 data-i="faq_h">Gute Fragen.</h2></div>
+    <div class="faq" id="faq-list"></div>
+  </section>
+
+  <!-- SUPPORT -->
+  <section class="sec support">
+    <div class="sup-card">
+      <div>
+        <h2 data-i="sup_h">Stimmwerk ist kostenlos. Und soll es bleiben.</h2>
+        <p data-i="sup_p">Kein Abo, keine Werbung, keine Daten. Wenn dir Stimmwerk Zeit spart oder Freude macht, hilft eine kleine Spende, dass es weitergeht.</p>
+      </div>
+      <a class="btn gold big" href="https://www.paypal.com/donate/?business=r4pi%40gmx.de&no_recurring=0&item_name=Stimmwerk&currency_code=EUR" target="_blank" rel="noopener"><svg><use href="#i-heart"/></svg><span data-i="sup_btn">Per PayPal spenden</span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-l"><svg class="mk"><use href="#mark"/></svg><span>© Christian Schiessl · <a href="https://cjs86.netlify.app" target="_blank" rel="noopener">cjs86.netlify.app</a></span></div>
+  <p class="credits" data-i="credits">Sprachsynthese: Libra TTS (Ekam, Apache 2.0) · Spracherkennung: Whisper small (OpenAI, MIT) via faster-whisper · Schriften unter SIL OFL / Apache 2.0</p>
+  <a class="gh" href="https://github.com/Schisi86/stimmwerk" target="_blank" rel="noopener"><svg><use href="#i-gh"/></svg>GitHub</a>
+</footer>
+
+<script src="assets/flags.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
