@@ -4,7 +4,7 @@
 Text zu Sprache und Diktat – komplett offline, auf deinem eigenen Rechner.</p>
 <p align="center">
   <a href="https://github.com/Schisi86/stimmwerk/releases/latest/download/Stimmwerk-Setup.exe"><b>⬇ Download Stimmwerk for Windows</b></a> ·
-  <a href="https://stimmwerk.netlify.app">Website</a>
+  <a href="https://stimmwerk-app.netlify.app">Website</a>
 </p>
 
 <p align="center"><img src="docs/dark.webp" width="860" alt="Stimmwerk Studio"></p>
